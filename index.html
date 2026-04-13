@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Datasets</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f8f7f4;
+        color: #1a1a18;
+        min-height: 100vh;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 3.5rem 1.5rem 2.5rem;
+        border-bottom: 1px solid #e5e3da;
+        background: #ffffff;
+      }
+      .badge {
+        display: inline-block;
+        background: #e8f0fb;
+        color: #185fa5;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.75rem;
+      }
+      .hero h1 {
+        font-size: 30px;
+        font-weight: 600;
+        color: #1a1a18;
+        margin-bottom: 0.5rem;
+      }
+      .hero p {
+        font-size: 15px;
+        color: #6b6b67;
+        max-width: 480px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #888780;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 2rem 2rem 0.75rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        padding: 0 2rem 2rem;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #e5e3da;
+        border-radius: 14px;
+        padding: 1.4rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition:
+          box-shadow 0.18s,
+          border-color 0.18s;
+      }
+      .card:hover {
+        border-color: #b4b2a9;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      }
+
+      .card-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .icon-blue {
+        background: #e6f1fb;
+      }
+      .icon-teal {
+        background: #e1f5ee;
+      }
+      .icon-amber {
+        background: #faeeda;
+      }
+      .icon-purple {
+        background: #eeedfe;
+      }
+
+      .card h2 {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1a1a18;
+        line-height: 1.4;
+        margin-bottom: 0.5rem;
+      }
+
+      .card-image {
+        width: 100%;
+        height: 160px;
+        background: #f5f3ed;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin: 0.5rem 0;
+      }
+
+      .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .card-description {
+        font-size: 13px;
+        color: #666661;
+        line-height: 1.5;
+        margin: 0.5rem 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 7px 15px;
+        border-radius: 8px;
+        border: none;
+        background: #185fa5;
+        color: #ffffff;
+        cursor: pointer;
+        text-decoration: none;
+        align-self: flex-start;
+        transition: background 0.12s;
+      }
+      .btn:hover {
+        background: #0c4478;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 2.5rem 1.5rem 1.5rem;
+        }
+        .hero h1 {
+          font-size: 26px;
+          margin-bottom: 0.5rem;
+        }
+        .hero p {
+          font-size: 14px;
+        }
+        .grid {
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 12px;
+          padding: 0 1rem 1.5rem;
+        }
+        .card {
+          padding: 1rem;
+        }
+        .card-image {
+          height: 140px;
+        }
+        .section-label {
+          padding: 1.5rem 1rem 0.5rem;
+          font-size: 10px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero {
+          padding: 2rem 1rem 1.5rem;
+        }
+        .hero h1 {
+          font-size: 22px;
+          margin-bottom: 0.5rem;
+        }
+        .hero p {
+          font-size: 13px;
+          max-width: 90vw;
+        }
+        .badge {
+          font-size: 11px;
+          padding: 3px 10px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 0 0.75rem 1.5rem;
+        }
+        .card {
+          padding: 1rem;
+          gap: 10px;
+        }
+        .card-image {
+          height: 120px;
+          border-radius: 8px;
+        }
+        .card h2 {
+          font-size: 14px;
+        }
+        .card-description {
+          font-size: 12px;
+        }
+        .btn {
+          font-size: 12px;
+          padding: 6px 12px;
+        }
+        .section-label {
+          padding: 1rem 0.75rem 0.5rem;
+          font-size: 9px;
+          letter-spacing: 0.1em;
+        }
+      }
+
+      @media (max-width: 320px) {
+        .hero h1 {
+          font-size: 20px;
+        }
+        .hero p {
+          font-size: 12px;
+        }
+        .grid {
+          gap: 10px;
+          padding: 0 0.5rem 1rem;
+        }
+        .card {
+          padding: 0.75rem;
+        }
+        .card-image {
+          height: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <span class="badge">Data Repository</span>
+      <h1>Research Datasets</h1>
+      <p>Explore the diverse medical CT datasets used in our research</p>
+    </div>
+
+    <p class="section-label">Available datasets</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon icon-blue">
+          <svg
+            width="20"
+            height="20"
+            fill="none"
+            stroke="#185fa5"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+        </div>
+        <h2>Brain CT</h2>
+        <div class="card-image">
+          <img src="brain-ct.png" alt="Brain CT Dataset" />
+        </div>
+        <p class="card-description">
+          Comprehensive brain CT scan dataset designed for neuroimaging
+          research, diagnosis support, and machine learning model training for
+          brain abnormality detection.
+        </p>
+        <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9797774/"
+          class="btn"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            width="13"
+            height="13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Open dataset
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon icon-teal">
+          <svg
+            width="20"
+            height="20"
+            fill="none"
+            stroke="#0f6e56"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+        </div>
+        <h2>KiTS</h2>
+        <div class="card-image">
+          <img src="kits.png" alt="KiTS Dataset" />
+        </div>
+        <p class="card-description">
+          Kidney segmentation dataset providing high-quality kidney and tumor
+          annotations for training deep learning models in medical image
+          segmentation tasks.
+        </p>
+        <a
+          href="https://pubmed.ncbi.nlm.nih.gov/35794172/"
+          class="btn"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            width="13"
+            height="13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Open dataset
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon icon-amber">
+          <svg
+            width="20"
+            height="20"
+            fill="none"
+            stroke="#854f0b"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+        </div>
+        <h2>Pancreas CT</h2>
+        <div class="card-image">
+          <img src="pancrease-ct.png" alt="Pancreas CT Dataset" />
+        </div>
+        <p class="card-description">
+          Specialized pancreas segmentation dataset with annotated CT scans for
+          cancer detection and surgical planning research applications.
+        </p>
+        <a
+          href="https://www.cancerimagingarchive.net/collection/pancreas-ct/"
+          class="btn"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            width="13"
+            height="13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Open dataset
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon icon-purple">
+          <svg
+            width="20"
+            height="20"
+            fill="none"
+            stroke="#534ab7"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+        </div>
+        <h2>COVID-19 CT</h2>
+        <div class="card-image">
+          <img src="covid-19-ct.png" alt="COVID-19 CT Dataset" />
+        </div>
+        <p class="card-description">
+          COVID-19 chest CT imaging dataset with radiological findings
+          annotations for respiratory disease classification and deep learning
+          model development.
+        </p>
+        <a
+          href="https://www.researchgate.net/publication/352296409_A_Robust_Ensemble-Deep_Learning_Model_for_COVID-19_Diagnosis_based_on_an_Integrated_CT_Scan_Images_Database"
+          class="btn"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg
+            width="13"
+            height="13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Open dataset
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
